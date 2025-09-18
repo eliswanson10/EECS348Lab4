@@ -1,0 +1,64 @@
+<html>
+
+<head>
+    <h1>EECS 348 Lab Three Practice Number 2</h1>
+    <meta charset="UTF-8">
+    <title>Customizable Paragraph Style</title>
+    <style>
+        #styled-paragraph {
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid black;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p id="styled-paragraph">SLB or Benfica is a Portuguese first division football club, is known for being one of the most popular supporters in Portugal and for being one of the most beloved. Its rivals are Sporting CP and FC Porto. Its eclecticism, track record and strong fan base make Benfica one of Portugal's top clubs and one of the most prestigious in the world. </p>
+
+    <label>Text Color:</label>
+    R: <input type="number" id="textR" min="0" max="255" value="0">
+    G: <input type="number" id="textG" min="0" max="255" value="0">
+    B: <input type="number" id="textB" min="0" max="255" value="0">
+
+    <label>Border Color:</label>
+    R: <input type="number" id="borderR" min="0" max="255" value="0">
+    G: <input type="number" id="borderG" min="0" max="255" value="0">
+    B: <input type="number" id="borderB" min="0" max="255" value="0">
+
+    <label>Border Width:</label>
+    <input type="number" id="borderWidth" min="0" value="2">
+
+    <br><br>
+    <button onclick="applyStyles()">Apply Changes</button>
+
+    <script>
+        function applyStyles() {
+            const paragraph = document.getElementById("styled-paragraph");
+
+            const textR = document.getElementById("textR").value;
+            const textG = document.getElementById("textG").value;
+            const textB = document.getElementById("textB").value;
+
+            const borderR = document.getElementById("borderR").value;
+            const borderG = document.getElementById("borderG").value;
+            const borderB = document.getElementById("borderB").value;
+
+            const borderWidth = document.getElementById("borderWidth").value;
+
+            paragraph.style.color = `rgb(${textR}, ${textG}, ${textB})`;
+            paragraph.style.borderColor = `rgb(${borderR}, ${borderG}, ${borderB})`;
+            paragraph.style.borderWidth = `${borderWidth}px`;
+        }
+    </script>
+</body>
+
+</html>
